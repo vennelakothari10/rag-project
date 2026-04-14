@@ -1,0 +1,344 @@
+Title: What does an AI Engineer do day-to-day?
+The AI Engineer role blends ML knowledge with backend software development skills.
+Day-to-day work involves building CRUD APIs, implementing business logic, and
+designing system architecture. In practice, AI engineers call models through APIs,
+write prompts to get structured outputs, build retrieval pipelines, wire tools
+together for model actions, evaluate output quality, debug production failures,
+and manage latency and token costs. The role is closer to product and backend
+engineering than to academic ML research.
+
+---
+
+Title: What technical skills does an AI Engineer need?
+AI engineers need proficiency across six core areas. First, databases — query
+optimisation, indexing, normalisation, and DBMS best practices. Second, API
+design — building scalable APIs using FastAPI, Flask, or Django. Third, LLMs —
+choosing the right model based on inference speed, architecture, and cost. Fourth,
+AI agents — understanding agent workflows and frameworks like CrewAI, LangGraph,
+and AutoGen. Fifth, NLP fundamentals through advanced topics. Sixth, MLOps —
+experiment tracking with Weights & Biases, logging, and tracing for agents.
+
+---
+
+Title: How do you choose the right LLM for a task?
+Selecting an LLM requires evaluating inference speed, model architecture, and
+pricing for your specific use case. Benchmark candidate models on your own data
+or using leaderboards on Hugging Face rather than guessing. This is especially
+important for RAG pipelines where retrieval quality interacts with model quality.
+Do not obsess over benchmark scores — a 2-point difference on a math test rarely
+matters for real business applications. Transformers knowledge is foundational
+for understanding model behaviour.
+
+Key dimensions to evaluate: context window size (does it fit your longest input?),
+output quality on your specific task (run your own evals), latency (p50 and p99
+response times), cost per 1M tokens (input vs output pricing differs), rate limits,
+reliability and uptime SLAs, and whether the model supports tool calling and
+structured output. Open-source models (Llama, Mistral, Qwen) are viable when data
+privacy, cost at scale, or fine-tuning requirements matter. Hosted APIs (OpenAI,
+Anthropic, Gemini) are faster to integrate and better supported.
+
+---
+
+Title: What is the best skill-building strategy for AI Engineers at startups?
+At an early-stage startup (1–3 years, 20–30 people), prioritise building a broad
+skill set over deep specialisation. Being versatile is a major asset — especially
+if you plan to start your own venture later. Effective learning combines in-depth
+technical courses (NPTEL, Stanford AI), official framework documentation, and
+hands-on projects where you build, deploy, and experiment. Learning by doing
+consistently beats watching tutorials passively.
+
+---
+
+Title: What topics should a beginner AI Engineer avoid or deprioritise?
+Several topics are distracting early on and should be skipped until later.
+Avoid training models from scratch (e.g., building a Llama clone in PyTorch),
+advanced fine-tuning before mastering basic prompting, and deep GPU internals
+(e.g., Nvidia H100 memory allocation). Skip endless vector database comparisons —
+just pick pgvector or Pinecone and move on. Do not copy open-source agent repos
+without understanding the code. Avoid prompt hacking without a proper evaluation
+framework — eyeballing output is not engineering.
+
+---
+
+Title: What are the Stage 1 software engineering foundations for AI Engineers?
+The first priority is removing basic software engineering blockers. Learn Python
+well, understand HTTP and APIs, and handle asynchronous programming — essential
+for managing model latency. Key skills include: parsing JSON, writing retry logic,
+managing API timeouts, reading documentation, setting up a FastAPI server, using
+background workers, and storing API keys securely in environment variables. This
+stage is complete when building a small web app end-to-end takes hours, not days.
+
+---
+
+Title: What does a production-ready FastAPI pattern for LLM calls look like?
+A reliable LLM endpoint should load API keys from environment variables — never
+hardcode them. Use an async HTTP client (e.g., httpx.AsyncClient) so the server
+does not block while waiting for a model response. Set a strict timeout (e.g., 30
+seconds). Return meaningful HTTP status codes on failure: 504 for timeout, 502 for
+upstream API error, 500 for unexpected errors. Use Pydantic models for request and
+response validation to enforce strict input/output contracts.
+
+---
+
+Title: What are the Stage 2 LLM application fundamentals?
+Stage 2 focuses on how model-powered applications work under the hood. Learn the
+difference between system prompts and user messages. Force structured outputs
+using Pydantic schemas and the response_format parameter. Master tool calling and
+context window and token limit management. Write retry loops and handle API
+timeouts reliably. Good practice projects include a text extraction app, a support
+ticket classifier, or a workflow that converts messy text into clean database rows.
+This stage is done when producing a reliable JSON object from a model feels routine.
+
+---
+
+Title: How do you get structured outputs from an LLM using Pydantic?
+Define your expected output as a Pydantic model with strict field types and
+validation constraints (e.g., Field(ge=1, le=5) for bounded integers). Pass the
+model class directly into the API call using response_format. Handle refusals,
+parse failures, and validation errors explicitly — they will happen. A clear
+system prompt specifying categories, urgency scales, and escalation rules makes
+classification reliable. Models sometimes return the wrong type (e.g., "100 dollars"
+instead of an integer) — always validate and retry.
+
+---
+
+Title: What does Stage 3 involve — building systems, not just demos?
+Stage 3 moves beyond demos into the systems layer. Learn Retrieval-Augmented
+Generation (RAG) including chunking strategies and retrieval quality. Learn state
+machines and stateful workflows using frameworks like LangGraph. Understand data
+persistence and how to resume processes across workflow steps. Build an evaluation
+harness to test prompts against real datasets. Add basic guardrails and
+observability (tracing, logging API calls). This stage is complete when you can
+explain how your application fails and how that failure is measured.
+
+---
+
+Title: What does Stage 4 production readiness involve for AI Engineers?
+Stage 4 makes you someone a team can trust to ship real features. Learn deployment
+using queues, background workers, and environment management. Implement monitoring
+to detect failures and performance regressions. Understand cost and latency
+tradeoffs (e.g., a chain of 4 model calls can take ~15 seconds). Master retry and
+idempotency patterns for unreliable APIs. Track product metrics and design graceful
+failure UX for when AI makes mistakes. Deploy one end-to-end feature to a real
+server and write a portfolio project with tests and an architecture tradeoff document.
+
+---
+
+Title: What are the 5 portfolio projects every AI Engineer should build?
+Build a small number of deep projects rather than many shallow chatbot clones.
+The five recommended projects are: a Structured Output Extractor that parses
+invoices or contracts into JSON; a RAG Assistant that answers questions from a
+specific document dataset; a Tool-Using Workflow where the model takes real
+actions such as updating a database; a Stateful Agent With Evaluations running
+in a controlled loop with human approval; and one Deployed Mini-Product with
+telemetry, streaming, and cost tracking. Each project teaches lessons that
+tutorials cannot replicate.
+
+---
+
+Title: How do you build a Structured Output Extractor project?
+Turn messy unstructured text into clean JSON. Good examples include an invoice
+parser, a support ticket categoriser, or a contract clause extractor. This project
+teaches prompting, schema definition, and retry logic for hallucinated or
+wrong-type fields. Writing and testing Pydantic models against edge cases is a
+core part of the work. Around 80% of enterprise AI work involves converting
+unstructured text to structured data for traditional software — mastering this
+makes a candidate immediately employable.
+
+---
+
+Title: How do you build a RAG Assistant project?
+Build an assistant that answers questions using only a specific dataset such as
+internal docs or personal notes. Key lessons include semantic chunking (splitting
+by hard character count destroys document meaning), embedding models, and vector
+search. The most important skill is grounding and citation discipline — forcing
+the model to cite sources is harder than it sounds. Retrieval failures are
+critical: if the search step returns irrelevant chunks, the model will confidently
+summarise garbage. Tweaking queries to surface the right context takes significant time.
+
+---
+
+Title: How do you build a Tool-Using Workflow project?
+Build a system where the model decides to take an action — for example, a ticket
+triage workflow that updates a database, or a research agent that searches the web.
+Core concepts include tool calling, action boundaries, state transitions, and
+handling tool failures. You will observe how the model reacts when a tool throws
+a server error — sometimes it retries, sometimes it hallucinates a success. This
+project demonstrates the difference between a passive chatbot and an active system
+that affects external state.
+
+---
+
+Title: How do you build a Stateful Agent With Evaluations project?
+Build an agentic system that runs in a loop with strict controls — for example,
+an incident triage agent or a procurement review agent. Use LangGraph to build
+an explicit state machine with defined stop conditions that pause for human
+approval. Evaluate the agent against a dataset of real past examples to verify
+it works correctly. Testing is non-negotiable for agents because they can get
+stuck in infinite loops, burn API credits, and produce unpredictable failures
+that are only caught with a proper evaluation harness.
+
+---
+
+Title: How do you build and deploy a Mini-Product AI project?
+Deploy a real AI assistant or feature to a live server. Hook up LangSmith or
+Helicone to trace API calls and monitor costs. Stream tokens to the frontend so
+users see text appearing immediately rather than waiting 15 seconds. You will
+encounter CORS errors, rate limits, and the need to secure API routes to prevent
+credential abuse. This project teaches more than any architecture article because
+it exposes the full stack: deployment, telemetry, latency optimisation, and real
+user experience constraints.
+
+---
+
+Title: What is the 90-day learning plan for AI Engineers?
+Days 1–30: Focus on Python, APIs, and structured outputs. Build one extraction
+tool and one structured-output app with schema validation. Publish a clean GitHub
+repo. Do not touch vector databases or agents yet. Days 31–60: Shift to retrieval,
+tool calling, and workflow basics. Build one RAG project and one tool-using
+workflow. Write a document covering tradeoffs and failures encountered. Days 61–90:
+Focus on evaluations, deployment, and observability. Deploy one project to a real
+server, add an evaluation loop, and publish a portfolio README or blog post.
+
+---
+
+Title: What is the AI Engineer skill matrix — what to learn and when?
+Must-have skills to learn first: Python and software engineering basics, HTTP and
+JSON, prompting and structured outputs, and clear written documentation. Learn
+soon after: tool calling and basic workflows, RAG and retrieval, observability and
+API call tracing. Learn later: evaluation frameworks, LLM-as-a-judge patterns,
+deployment and ops, product thinking and failure UX. Nice to have but rarely
+needed in Year 1: fine-tuning, deep GPU optimisation, and custom embedding training.
+
+---
+
+Title: How do you measure real progress as an AI Engineer?
+Avoid vanity metrics such as course completion certificates, saved bookmarks, and
+pip-installed-then-abandoned frameworks. True progress signals are: the number of
+projects actually shipped; how fast you can debug an API crash; whether you can
+explain your architecture clearly to another developer; whether you can measure
+quality, latency, and cost; and whether others can use your project without your
+guidance. Progress means you can build the thing, measure its performance, and
+explain exactly what breaks under load.
+
+---
+
+Title: What should an AI Engineer's portfolio show to hiring managers?
+Hiring managers do not care about course completion certificates. What signals
+real skill is a clean GitHub repo, a deployed clickable demo, architecture diagrams
+showing system design thinking, and evaluation results (e.g., a chart showing
+prompt iteration improved pass rate from 60% to 92%). Failure analysis writeups
+are highly valued — describe when your agent got stuck in a loop, burned API
+credits, and how you fixed it with a max-iteration counter and fallback response.
+Your README is your resume: state the problem, models used and why, and explicit
+latency and cost per run (e.g., "costs 3 cents and takes 4 seconds").
+
+---
+
+Title: What are the most common traps to avoid as an AI Engineer?
+Watch out for these career-slowing mistakes. Tutorial hell: watching others code
+is not learning — open the terminal. Learning frameworks before fundamentals (e.g.,
+CrewAI before basic API calls). Building only chatbots instead of pipelines,
+background workers, and data extractors. Skipping evaluations — eyeballing outputs
+is not engineering. Obsessing over model benchmarks instead of building. Calling
+every sequential script an "agent" — pipelines and agents are different. Ignoring
+product UX: a feature that takes 20 seconds with no loading spinner loses users.
+Relying on a clever prompt instead of system-level reliability.
+
+---
+
+Title: What is a focused job application strategy for AI Engineers?
+Rather than mass-applying to 50+ companies, a focused strategy works better.
+Research around 5 companies deeply, understand their business, and write to a key
+person explaining in one paragraph exactly what you can do for them. If that batch
+fails, move to the next 5. This approach raises the probability of a successful
+interview by maximising fit. For beginners with limited experience, casting a wider
+net initially may be more practical — the key is high-quality, personalised
+applications over volume alone.
+
+---
+
+Title: Should you choose team or company brand name early in your career?
+All else being equal, choose the team and learning opportunity over the company
+brand. Working on a core technology or customer-facing product at a fast-growing
+but lesser-known company often provides better learning than being on an internal
+tools team at a large tech firm. Optimise for learning rate in the early years of
+your career — rapid skill development compounds over time and often outweighs the
+short-term brand value of a well-known employer on your resume.
+
+---
+
+Title: How do you handle technical interviews for AI engineering roles?
+AI engineering interviews typically include four components. First, a coding screen
+(Python data structures, string manipulation, API design). Second, ML conceptual
+questions (bias-variance, evaluation metrics, model selection). Third, a system
+design round (design a RAG pipeline, a recommendation system, or an inference
+API — focus on scalability, latency, evaluation, and failure modes). Fourth, a
+take-home or live project (building a small working pipeline, debugging a broken
+RAG system, or extending an existing agent). The best preparation is having built
+real projects you can discuss in depth — not memorising definitions.
+
+---
+
+Title: What questions should you ask in an AI Engineering interview?
+Asking strong questions signals technical maturity and genuine interest.
+Good questions include: What does your current AI evaluation framework look like?
+How do you handle model degradation or drift in production? What's your deployment
+stack for ML inference? How does the team decide when to use fine-tuning vs RAG?
+What does a typical on-call incident look like for your AI systems? These questions
+reveal how mature the team's engineering practices are and whether the role will
+genuinely accelerate your learning. Avoid questions you could answer with a Google
+search — ask about things only insiders would know.
+
+---
+
+Title: What is the difference between an AI Engineer and a Machine Learning Engineer?
+An ML Engineer focuses on the full model development lifecycle: feature engineering,
+training pipelines, model evaluation, and serving infrastructure. They work closely
+with data and experiments. An AI Engineer focuses on building applications on top
+of pre-trained models — primarily LLMs — via APIs. They rarely train models from
+scratch. AI Engineers spend most of their time on prompt design, RAG pipelines,
+agent workflows, API integration, and production reliability. The roles overlap
+and are evolving rapidly; many job descriptions use the terms interchangeably, but
+the core skill emphasis differs significantly.
+
+---
+
+Title: How do you stay current in the fast-moving AI Engineering field?
+The AI field moves extremely fast — models, frameworks, and best practices change
+monthly. Effective strategies for staying current: follow primary sources (research
+papers on arXiv, official model and framework changelogs) rather than secondhand
+summaries. Build small experiments when a new model or technique is released —
+actually using it reveals more than reading about it. Follow practitioners on
+LinkedIn and X/Twitter who share production lessons, not just hype. Allocate
+dedicated time weekly for learning — treat it as a work responsibility, not a
+side activity. Be selective: prioritise foundational skills (evaluation, retrieval,
+prompting, deployment) over the latest benchmark-topping model, which will be
+replaced within months.
+
+---
+
+Title: What is observability in AI engineering and why does it matter?
+Observability is the ability to understand what your AI system is doing in
+production by inspecting its inputs, outputs, and internal state. For LLM
+applications, this means logging every API call with its full prompt, response,
+token counts, latency, and cost. Tools like LangSmith, Helicone, Langfuse, and
+Weights & Biases provide tracing dashboards specifically for LLM pipelines.
+Observability is essential for: debugging unexpected model behaviour, monitoring
+for quality regressions as models are updated, controlling costs, identifying the
+most common user queries to improve prompts, and providing an audit trail for
+compliance. An AI system without observability is a black box that is impossible
+to improve systematically.
+
+---
+
+Title: What is token cost management in production LLM applications?
+Every LLM API call has a cost based on input and output tokens. At scale, this
+can become a significant expense. Strategies to manage costs include: caching
+responses for identical or near-identical queries (exact-match or semantic
+caching); routing simple queries to smaller, cheaper models (e.g., GPT-4o Mini
+instead of GPT-4o); reducing context size by trimming conversation history or
+using shorter system prompts; batching offline jobs rather than running them
+synchronously; and setting hard token budgets per request. Track cost per feature
+(e.g., "this summarisation endpoint costs $0.002 per call") so that cost scaling
+is predictable as usage grows.

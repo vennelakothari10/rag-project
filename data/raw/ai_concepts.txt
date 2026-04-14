@@ -1,0 +1,445 @@
+Title: What is Artificial Intelligence?
+Artificial Intelligence (AI) is a broad field of computer science focused on
+building systems that can perform tasks that normally require human intelligence.
+These tasks include understanding natural language, recognising images, making
+decisions, solving problems, translating languages, generating text, and learning
+from experience. AI is not a single technology — it is an umbrella term covering
+many subfields including Machine Learning, Deep Learning, Natural Language
+Processing, Computer Vision, Robotics, and Planning.
+
+Early AI systems (1950s–1980s) were rule-based: programmers manually encoded
+logic and decision trees. Modern AI systems are data-driven: they learn patterns
+automatically from large datasets. Today's most powerful AI systems — such as
+large language models (LLMs), image generators, and autonomous agents — are
+built on deep learning architectures trained on massive amounts of data.
+
+Real-world applications of AI include: medical diagnosis and drug discovery,
+fraud detection in financial systems, autonomous vehicles, recommendation systems,
+voice assistants, machine translation, code generation, robotic process automation,
+and climate modelling. AI is not synonymous with chatbots — that is one narrow
+application of one subfield (NLP). AI encompasses any system that exhibits
+intelligent behaviour through data, learning, or reasoning.
+
+---
+
+Title: What is Machine Learning?
+Machine Learning (ML) is a branch of Computer Science that enables machines to
+learn patterns from data. Instead of being explicitly programmed, ML models
+identify relationships in data and make predictions on new, unseen examples.
+ML combines statistical methods with computational power to solve real-world
+problems and support better decision-making.
+
+---
+
+Title: Why is Machine Learning important?
+Modern systems collect massive amounts of data daily — from medical biomarkers
+to financial and environmental records. Extracting useful insights from this
+high-dimensional data manually is nearly impossible. ML allows machines to
+process and understand large-scale datasets efficiently, without discarding
+important information.
+
+---
+
+Title: What is the difference between AI, Machine Learning, and Deep Learning?
+These three terms are often confused but represent different levels of specificity.
+Artificial Intelligence is the broadest concept — any technique that enables
+machines to mimic human intelligence. Machine Learning is a subset of AI that
+focuses specifically on systems that learn from data rather than following
+hand-coded rules. Deep Learning is a subset of ML that uses multi-layer neural
+networks to learn complex, non-linear patterns automatically from raw inputs like
+images, audio, and text.
+
+Analogy: AI is the goal (make machines intelligent). ML is one approach to that
+goal (learn from data). Deep Learning is one powerful method within ML (use deep
+neural networks). A spam filter trained with logistic regression is ML but not
+Deep Learning. GPT-4 is AI, ML, and Deep Learning simultaneously.
+
+---
+
+Title: What is the difference between training complexity and inference complexity?
+ML computational complexity is split into two parts. Training complexity refers
+to how long it takes to build the model — this happens infrequently and can be
+slower. Inference complexity refers to how fast the model makes predictions on
+new data — this must be quick and efficient. Algorithms with high-degree
+polynomial complexity can become too slow at large scale.
+
+---
+
+Title: What is supervised learning?
+In supervised learning, the dataset contains labelled examples — inputs paired
+with correct outputs called targets. The model learns the relationship between
+input features (X) and a target variable (y). Once trained, it can predict y
+for new, unseen inputs. Common tasks are regression (predicting a number) and
+classification (predicting a category). Example: predicting house prices from
+size and location.
+
+---
+
+Title: What is unsupervised learning?
+In unsupervised learning, the dataset has no labels or target values. The
+algorithm finds hidden patterns or structure in the data on its own. Common
+tasks include clustering, dimensionality reduction, anomaly detection, and
+signal separation. The model only requires a feature set X — no output labels
+are needed.
+
+---
+
+Title: What is semi-supervised learning?
+Semi-supervised learning is used when a dataset has both labelled and unlabelled
+examples. It combines supervised and unsupervised techniques to make use of all
+available data. This approach is useful when labelling data is expensive or
+time-consuming, but large volumes of raw, unlabelled data are available.
+
+---
+
+Title: What is reinforcement learning?
+Reinforcement learning (RL) trains an agent to complete tasks by rewarding
+correct actions and penalising incorrect ones. The agent learns through repeated
+trial and error, without being told the correct action directly. It aims to
+maximise a cumulative reward over time. RL works well for sequential
+decision-making problems like game-playing, robotics, and autonomous navigation.
+
+---
+
+Title: What is the difference between an algorithm, a model, and model performance?
+An algorithm is a set of instructions a computer follows to solve a problem.
+A model is the component produced by the algorithm that makes predictions.
+Model performance is measured by comparing predictions to real observations on
+a held-out test dataset. If performance is acceptable, the model is deployed to
+production. Otherwise, it is retrained or replaced.
+
+---
+
+Title: What happens during model training?
+Training exposes a model to data so it can learn patterns and internal
+relationships. The model adjusts its parameters based on assumptions such as
+linear or probabilistic relationships. Hyperparameters control how the model
+learns and are tuned by data scientists to improve results. Once training is
+complete and validated, the model takes new data as input and returns predictions
+as output.
+
+---
+
+Title: What are the real-world applications of Machine Learning?
+ML is used across many industries. In healthcare: disease diagnosis, drug
+discovery, medical image analysis, and patient outcome prediction. In finance:
+fraud detection, credit scoring, algorithmic trading, and risk assessment. In
+technology: recommendation engines, search ranking, speech recognition, and
+computer vision. In transportation: self-driving cars, route optimisation, and
+predictive maintenance. In manufacturing: quality control, demand forecasting,
+and supply chain optimisation. ML is a foundational technology that powers
+modern products across almost every sector.
+
+---
+
+Title: What is the difference between Machine Learning and Deep Learning?
+Machine Learning is the broader field where models learn from data to make
+predictions. Deep Learning is a subfield of ML inspired by the structure of the
+human brain. It uses multi-layer neural networks with activation functions to
+model complex, non-linear patterns. Deep learning extracts features automatically
+from raw data, while traditional ML often requires manual feature engineering.
+
+---
+
+Title: When should you use Deep Learning vs. traditional ML?
+Traditional ML models (e.g., decision trees, SVMs, random forests) need humans
+to design relevant input features manually. Deep learning models learn useful
+features directly from raw data such as images, audio, and text. Deep learning
+excels at unstructured data but requires more data and compute power. Traditional
+ML is a better fit for smaller, structured datasets with well-crafted features.
+
+---
+
+Title: What is a neural network and how does it work?
+A neural network is a computational model loosely inspired by the human brain.
+It consists of layers of interconnected nodes (neurons). The input layer receives
+raw data. Hidden layers apply learned transformations using weights and non-linear
+activation functions (ReLU, sigmoid, tanh). The output layer produces the final
+prediction. During training, a loss function measures prediction error. Backpropagation
+computes gradients of the loss with respect to each weight. Gradient descent updates
+the weights to reduce the loss iteratively across many training examples (epochs).
+
+---
+
+Title: What is a transformer and how does it power modern LLMs?
+The transformer is a deep learning architecture introduced in the 2017 paper
+"Attention Is All You Need." It processes sequences in parallel using a mechanism
+called self-attention, which allows each token in a sequence to attend to all
+other tokens simultaneously. This captures long-range dependencies far more
+efficiently than RNNs or LSTMs. Large Language Models (GPT, BERT, Claude, Gemini)
+are all transformer-based. The key components are multi-head self-attention layers,
+feed-forward layers, positional encodings, and layer normalisation. Transformers
+scale extremely well with data and compute, which is why they dominate modern AI.
+
+---
+
+Title: What is the attention mechanism in transformers?
+Attention allows a model to focus on the most relevant parts of the input when
+making a prediction. For each token, attention computes three vectors: Query (what
+this token is looking for), Key (what each token offers), and Value (the information
+each token contains). The dot product of Query and Key produces attention scores,
+which are softmax-normalised and used to produce a weighted sum of Values. Multi-head
+attention runs this process in parallel across multiple heads, each learning to
+attend to different aspects of the input (syntax, semantics, co-reference, etc.).
+
+---
+
+Title: What is tokenisation in LLMs?
+Tokenisation is the process of breaking text into smaller units (tokens) before
+feeding it into a language model. Tokens are not always whole words — they can be
+subwords, characters, or word fragments. For example, "unbelievable" might become
+["un", "believ", "able"]. Modern LLMs use Byte Pair Encoding (BPE) or SentencePiece
+tokenisation. Every token maps to an integer ID, which the model embeds into a
+dense vector. Token count directly affects cost and context window usage —
+understanding tokenisation is essential for managing LLM costs in production.
+
+---
+
+Title: What is a context window in LLMs?
+The context window is the maximum number of tokens an LLM can process in a single
+forward pass — both input and output combined. If the context window is 128,000
+tokens and your prompt uses 100,000, the model has 28,000 tokens for its response.
+Tokens outside the context window are not visible to the model. For RAG systems,
+context window management is critical: too many retrieved chunks can exceed the
+limit or dilute the most relevant information. Newer models (GPT-4o, Claude 3.5,
+Gemini 1.5) have context windows ranging from 128K to 1M tokens.
+
+---
+
+Title: What is prompt engineering?
+Prompt engineering is the practice of designing and refining the input text sent
+to an LLM to get better, more reliable outputs. Key techniques include: clear
+instructions with explicit output format requirements; few-shot examples showing
+the model the desired input-output pattern; chain-of-thought prompting (asking the
+model to reason step by step before answering); role assignment (telling the model
+to act as an expert in a domain); and negative instructions (explicitly stating
+what to avoid). Prompt engineering is a core AI engineering skill because it
+directly controls model behaviour without changing model weights.
+
+---
+
+Title: What is overfitting in Machine Learning?
+Overfitting happens when a model learns the training data too well — including
+noise and patterns that do not generalise. The result is strong training
+performance but poor performance on unseen test data. Key symptoms are high
+variance, a large gap between training and test errors, and unstable results
+across data folds. Overfitting is associated with low bias and high variance.
+
+---
+
+Title: How do you prevent overfitting?
+To reduce overfitting, remove redundant features that cause the model to memorise
+noise. Increase training data to expose the model to more variety. Apply
+regularisation to penalise overly large model coefficients. Tune hyperparameters
+to limit unnecessary complexity. Use cross-validation to detect instability
+across data splits. A simpler model that generalises well is always preferred.
+
+---
+
+Title: What is underfitting in Machine Learning?
+Underfitting happens when a model is too simple to capture the patterns in the
+data. It leads to high training error, which carries over to high test and
+real-world error. Underfitting is characterised by high bias and low variance.
+Common causes include too few features, insufficient training data, or too much
+regularisation preventing the model from learning.
+
+---
+
+Title: How do you fix underfitting?
+To fix underfitting, add more expressive features such as interaction terms,
+polynomial features, or seasonality components. Increase the volume of training
+data to improve generalisation. Reduce regularisation strength so the model can
+fit more closely. Tune hyperparameters such as adding more trees to a random
+forest. If none of these help, replace the model with a more complex architecture.
+
+---
+
+Title: What is the difference between bias and variance?
+Bias is the error on training data — it measures how well the model fits what it
+was trained on. Variance is the error on test data — it measures how well the
+model generalises. High bias means the model is too simple (underfitting). High
+variance means the model is too complex (overfitting). The ideal model achieves
+low bias and low variance simultaneously.
+
+---
+
+Title: What is the bias-variance tradeoff?
+As model complexity increases, bias decreases but variance tends to increase.
+A very simple model has high bias and underfits the data. A very complex model
+has low bias but high variance and overfits. The goal is to find the balance
+point where both training and test errors are low. This tradeoff is one of the
+central challenges in building effective ML systems.
+
+---
+
+Title: What is Retrieval-Augmented Generation (RAG)?
+RAG is a hybrid AI architecture that combines a retrieval module with a
+generative language model. Standard LLMs have static knowledge frozen at
+training time and can produce hallucinated or outdated answers. RAG fixes this
+by retrieving current, relevant information from an external source before
+generating a response. This improves factual accuracy without needing to retrain
+the LLM.
+
+---
+
+Title: What are the main components of a RAG system?
+A RAG system has two core parts. The retrieval module searches an external
+knowledge base using dense vector representations to find relevant documents.
+The generation module is a transformer-based LLM that reads the retrieved
+documents and produces a grounded response. Together, they ensure answers are
+based on current, external data rather than the model's training knowledge alone.
+
+---
+
+Title: What are the limitations of RAG systems?
+RAG has several known limitations. The retrieval module may not always surface
+the most current or relevant documents. Dense Passage Retrieval can return
+irrelevant results for unfamiliar topics. The LLM may not fully use the retrieved
+context when generating answers. Running retrieval and generation together is
+computationally expensive per query. External sources must be carefully curated
+to avoid introducing bias.
+
+---
+
+Title: What are text embeddings and why are they used in RAG?
+Embeddings are vector representations of text that capture semantic meaning.
+Text with similar meaning is mapped to vectors that are close together in vector
+space. Word embeddings (Word2Vec, GloVe) assign a fixed vector per word.
+Contextual embeddings (BERT, OpenAI) are aware of surrounding context.
+Sentence embeddings (Sentence-BERT) represent full sentences as single vectors.
+Embeddings allow text to be compared mathematically, which powers RAG retrieval.
+
+---
+
+Title: What is cosine similarity and how is it used in RAG?
+Cosine similarity measures the angle between two vectors, producing a score
+between -1 and 1. A score of 1 means the texts are semantically identical
+(e.g., "car" and "automobile"). A score of 0 means no relationship. A score of
+-1 means they are opposite, which is rare in practice. Other similarity metrics
+include dot product and Euclidean (L2) distance. In RAG, cosine similarity is
+used to find the chunks most relevant to a user query.
+
+---
+
+Title: How does top-k retrieval work in RAG?
+Top-k retrieval selects the most relevant chunks by comparing the query embedding
+to all stored chunk embeddings. Chunks are ranked by similarity score, and the
+top-k results are passed to the LLM as context. Approximate Nearest Neighbor
+(ANN) search is used for speed at scale. A similarity threshold (e.g., cosine
+score > 0.3) can filter out low-relevance chunks. The value of k and chunk size
+directly affect answer quality.
+
+---
+
+Title: What is FAISS and how is it used in RAG systems?
+FAISS (Facebook AI Similarity Search) is a library for fast vector similarity
+search. It supports two main index types. IndexFlatL2 uses Euclidean distance
+and is the default in LangChain. IndexFlatIP uses inner product, which equals
+cosine similarity when embeddings are normalised. To use cosine similarity,
+normalise both the knowledge base and query embeddings before indexing. The
+number of retrieved chunks (k) is configurable and directly affects RAG output
+quality.
+
+---
+
+Title: What is chunking in RAG and why does it matter?
+Chunking is the process of splitting source documents into smaller segments before
+embedding them into a vector store. Poor chunking is one of the most common causes
+of RAG failure. Hard character-count splitting (e.g., every 500 characters) can
+cut sentences mid-thought, destroying semantic meaning. Better strategies include
+sentence-aware splitting (split at sentence or paragraph boundaries), semantic
+chunking (split where topic changes), and recursive character splitting. Chunk size
+affects retrieval precision: small chunks are more precise but lose context;
+large chunks retain context but reduce retrieval specificity.
+
+---
+
+Title: What is a reranker and why is it used in RAG?
+A reranker is a cross-encoder model that takes a query and a retrieved chunk and
+produces a fine-grained relevance score. Unlike bi-encoder retrieval (which embeds
+query and chunks separately), a cross-encoder sees both query and chunk together,
+enabling more accurate relevance scoring at the cost of speed. In a RAG pipeline,
+you typically retrieve a large candidate set (e.g., top 20) with fast FAISS search,
+then rerank with a cross-encoder and pass only the top 3–5 to the LLM. This
+two-stage approach balances speed and accuracy. Popular reranker models include
+ms-marco-MiniLM and Cohere Rerank.
+
+---
+
+Title: What is hallucination in LLMs and how do you reduce it?
+Hallucination is when an LLM generates text that is factually incorrect, fabricated,
+or not grounded in the provided context. It occurs because LLMs are trained to
+produce fluent, plausible-sounding text — not to verify facts. Common causes include
+questions outside the model's training knowledge, ambiguous prompts, and insufficient
+context. Reduction strategies include RAG (grounding answers in retrieved documents),
+explicit prompting ("only answer based on the provided context, say 'I don't know'
+if unsure"), output evaluation with a judge model, structured output validation,
+and confidence-based abstention.
+
+---
+
+Title: What is fine-tuning and how does it differ from RAG?
+Fine-tuning is the process of continuing to train a pre-trained LLM on a
+smaller, task-specific dataset to adapt its behaviour or knowledge. The model
+weights are updated during fine-tuning, permanently changing what the model
+knows and how it responds. Fine-tuning is expensive, requires labelled training
+data, and must be repeated whenever knowledge needs updating.
+
+RAG does not change the model weights at all. Instead it retrieves relevant
+documents at query time and passes them as context to the LLM. RAG is cheaper,
+easier to update (just update the document store), and better for frequently
+changing information. Fine-tuning is better for changing the model's tone,
+style, or teaching it a specialised skill that cannot be expressed in a prompt.
+
+When to use RAG: your knowledge changes frequently, you need citations, or you
+want to avoid retraining costs. When to use fine-tuning: you need the model to
+consistently follow a specific format or persona, or you are working with a
+highly specialised domain where prompting alone is insufficient.
+
+---
+
+Title: What is an AI agent?
+An AI agent is a system where an LLM is given tools and the ability to take
+multi-step actions to complete a goal. Unlike a simple prompt-response chatbot,
+an agent can: search the web, query a database, call APIs, write and execute code,
+read files, and chain multiple actions together. The LLM acts as the reasoning
+engine — it decides what tool to call, interprets the result, and decides what
+to do next. Agents can operate in a loop until a task is complete or a stop
+condition is met. Frameworks for building agents include LangGraph, CrewAI,
+and AutoGen.
+
+---
+
+Title: What is tool calling in LLMs?
+Tool calling (also called function calling) is a feature of modern LLMs that
+allows the model to request the execution of a predefined function as part of
+its response. The developer defines a set of tools (functions) with schemas
+describing their name, parameters, and purpose. The LLM decides when to invoke
+a tool, specifies the arguments, and the application executes the function and
+returns the result to the model. This enables LLMs to take real-world actions:
+querying databases, sending emails, fetching live data, and updating records.
+Tool calling is the foundation of agentic AI systems.
+
+---
+
+Title: What is LangChain and LangGraph?
+LangChain is a framework for building LLM-powered applications. It provides
+abstractions for prompt management, LLM calls, chains of steps, memory, and
+retrieval. LangGraph is an extension of LangChain that enables building stateful,
+graph-based workflows for agents. Instead of linear chains, LangGraph models
+agent behaviour as a directed graph — nodes are processing steps, edges are
+transitions. This allows conditional branching, looping, and human-in-the-loop
+approval flows. LangGraph is preferred for production agents where you need
+explicit control over state transitions and stopping conditions.
+
+---
+
+Title: What is MLOps and why does it matter?
+MLOps (Machine Learning Operations) is the set of practices for deploying,
+monitoring, and maintaining ML models in production reliably and efficiently.
+It bridges the gap between ML experimentation and production software engineering.
+Key MLOps concerns include: experiment tracking (logging metrics, parameters,
+and artefacts with tools like Weights & Biases or MLflow), model versioning,
+automated retraining pipelines, monitoring for data drift and model degradation,
+A/B testing new model versions, and infrastructure for scalable inference.
+Without MLOps, models degrade silently in production as data distributions shift.

@@ -1,0 +1,80 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# =========================
+# Virtual environments
+# =========================
+venv/
+.venv/
+env/
+ENV/
+
+# =========================
+# FAISS / Vector DB (generated artifacts)
+# =========================
+data/faiss.index
+data/meta.json
+*.index
+*.faiss
+
+# =========================
+# Logs / runtime traces
+# =========================
+data/logs/
+logs/
+*.log
+
+# =========================
+# Model / ML caches
+# =========================
+.cache/
+.cache/huggingface/
+.cache/torch/
+models/
+huggingface_hub/
+transformers_cache/
+*.bin
+*.safetensors
+*.pt
+
+# =========================
+# Streamlit
+# =========================
+.streamlit/
+.streamlit/secrets.toml
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# =========================
+# IDE / editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Jupyter notebooks
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*

@@ -1,0 +1,18 @@
+# Core ML / retrieval
+faiss-cpu==1.13.2
+sentence-transformers==2.7.0
+torch==2.2.2
+transformers==4.57.6
+numpy==1.26.4
+
+# LLM / API
+requests==2.33.1
+
+# UI
+streamlit==1.56.0
+
+# Data
+pandas==3.0.2
+
+# Utilities
+tqdm==4.67.3

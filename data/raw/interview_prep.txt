@@ -1,0 +1,676 @@
+Title: How to prepare for AI engineering interviews
+To prepare for AI engineering interviews, study across six areas systematically.
+First, strengthen Python and software engineering fundamentals — data structures,
+algorithms, OOP, and async programming. Second, study ML concepts: supervised and
+unsupervised learning, model evaluation, bias-variance tradeoff, and core algorithms.
+Third, learn LLM fundamentals: tokenisation, embeddings, transformers, RAG pipelines,
+fine-tuning, and prompt engineering. Fourth, study system design: how to build
+scalable inference APIs, RAG architectures, evaluation pipelines, and agent
+workflows. Fifth, build real projects you can explain deeply — a RAG assistant,
+a tool-using agent, and a structured output extractor. Sixth, practise explaining
+every project decision: why you chose a model, how you evaluated it, what broke,
+and how you fixed it. Interviewers value engineers who can reason about tradeoffs.
+
+---
+
+Title: What is the difference between AI, Machine Learning, and Data Science?
+These terms are related but not interchangeable. Artificial Intelligence (AI) is
+the broadest field — it encompasses any system designed to perform tasks that
+normally require human intelligence, including reasoning, planning, language
+understanding, perception, and decision-making. AI includes rule-based systems,
+expert systems, search algorithms, robotics, and modern machine learning systems.
+
+Machine Learning (ML) is a subset of AI that focuses on algorithms that learn
+statistical patterns from data rather than following hand-coded rules. ML models
+improve their performance through exposure to more data. Examples: spam filters,
+recommendation engines, fraud detection systems, image classifiers.
+
+Data Science is a broader discipline focused on extracting actionable insights
+from data using statistics, programming, visualisation, and ML. A data scientist
+might spend most of their time on data cleaning, exploratory analysis, and
+communicating findings — not necessarily building production ML systems.
+
+Deep Learning is a subset of ML that uses multi-layer neural networks to learn
+complex representations from raw data like images, audio, and text.
+
+AI is not synonymous with chatbots. Chatbots are one narrow application of one
+subfield (natural language processing) within AI. Self-driving cars, medical
+diagnosis systems, fraud detection engines, recommendation algorithms, and
+industrial robots are all AI — none of them are chatbots.
+
+---
+
+Title: What is overfitting and how do you prevent it?
+Overfitting occurs when a model memorises noise and random fluctuations in
+training data rather than learning general patterns. It results in high training
+accuracy but poor performance on unseen data. Prevention techniques include early
+stopping (halt training when validation loss stops improving), L1/L2
+regularisation, k-fold cross-validation, dropout for neural networks, using
+simpler models, and increasing training data size to improve generalisation.
+
+---
+
+Title: What is underfitting and how do you fix it?
+Underfitting occurs when a model is too simple to capture the underlying patterns
+in data, resulting in poor accuracy on both training and test sets. It is
+associated with high bias. Solutions include using more complex models such as
+decision trees or neural networks, adding relevant features, reducing
+regularisation strength, allowing more training epochs, and using non-linear
+models when data relationships are non-linear.
+
+---
+
+Title: What is regularisation and what are L1, L2, and Elastic Net?
+Regularisation adds a penalty to the loss function to reduce overfitting by
+discouraging large model weights. L1 (Lasso) adds the absolute value of weights
+and can shrink some to zero, enabling automatic feature selection. L2 (Ridge)
+adds the squared value of weights — it shrinks all weights but keeps them
+non-zero, helping generalisation without elimination. Elastic Net combines both
+L1 and L2 penalties, balancing feature selection with weight reduction, and is
+useful when features are correlated.
+
+---
+
+Title: What are the main model evaluation techniques in machine learning?
+Common evaluation techniques include Train-Test Split (e.g., 80:20 divide),
+Cross-Validation (k-fold averaging across multiple splits), Confusion Matrix
+(TP, TN, FP, FN breakdown), Accuracy, Precision, Recall, F1-Score, ROC Curve
+and AUC (threshold-level discrimination ability), and regression loss functions
+such as MAE, MSE, and RMSE. The right choice depends on the problem type and
+the real-world cost of different error types.
+
+---
+
+Title: What is a confusion matrix and what does it measure?
+A confusion matrix compares a model's predicted labels against actual labels for
+classification problems. It has four components: True Positives (TP) — correctly
+predicted positive cases; True Negatives (TN) — correctly predicted negative
+cases; False Positives (FP) — negatives wrongly predicted as positive (Type I
+error); False Negatives (FN) — positives wrongly predicted as negative (Type II
+error). It is the foundation for computing accuracy, precision, recall, and
+F1-score.
+
+---
+
+Title: What is the difference between precision, recall, and F1-score?
+Precision = TP / (TP + FP): measures how many predicted positives are actually
+correct. Use when false positives are costly, such as in spam detection. Recall =
+TP / (TP + FN): measures how many actual positives are correctly identified. Use
+when false negatives are costly, such as in disease screening. F1-Score is the
+harmonic mean of precision and recall, used when both error types matter equally —
+especially on imbalanced datasets.
+
+---
+
+Title: What are the main loss functions used in machine learning?
+Loss functions measure the error between predicted and actual values during
+training. MSE (Mean Squared Error) penalises large errors heavily by squaring
+them. MAE (Mean Absolute Error) treats all errors equally and is more robust to
+outliers. Huber Loss combines MSE and MAE for balanced sensitivity. Cross-Entropy
+(Log Loss) is used in classification to measure divergence between predicted
+probabilities and actual labels. Hinge Loss is used in SVMs. R-squared measures
+how well a regression model explains variance in the target.
+
+---
+
+Title: What is the AUC-ROC curve and how do you interpret it?
+The ROC (Receiver Operating Characteristic) curve plots True Positive Rate
+(Recall) against False Positive Rate at varying classification thresholds,
+showing the tradeoff between sensitivity and specificity. AUC (Area Under the
+Curve) summarises performance as a single number. AUC = 1.0 means a perfect
+classifier; AUC = 0.5 means random guessing; AUC < 0.5 means worse than random.
+An AUC of 0.90 means the model ranks a true positive higher than a true negative
+90% of the time.
+
+---
+
+Title: Why can accuracy be a misleading metric?
+Accuracy (correct predictions / total predictions) can be misleading on imbalanced
+datasets. If 95% of data belongs to one class, predicting that class always yields
+95% accuracy with no real learning. In such cases, precision, recall, F1-score,
+ROC AUC, and precision-recall curves are better metrics. Always choose metrics
+based on the real-world cost of false positives versus false negatives for the
+specific problem.
+
+---
+
+Title: What are the different types of cross-validation?
+Cross-validation evaluates how well a model generalises across multiple data
+splits. K-Fold splits data into k equal folds, trains on k-1 and tests on 1,
+repeats k times, and averages results. Stratified K-Fold preserves class
+distribution — important for classification tasks. Leave-One-Out (LOO) uses each
+single sample as the test set once, at high computational cost. Hold-Out is a
+simple single train/test split. Use 5- or 10-fold cross-validation as the
+standard approach for most problems.
+
+---
+
+Title: What is the difference between feature engineering and feature selection?
+Feature engineering creates new, meaningful variables from raw data to help models
+learn better patterns. Examples include extracting age from date of birth,
+computing income-to-debt ratios, or generating TF-IDF scores from text. Feature
+selection identifies and keeps only the most relevant existing features to reduce
+noise and complexity. Examples include removing highly correlated features or
+using model-based importance scores. Feature engineering adds value; feature
+selection removes redundancy.
+
+---
+
+Title: What are the main feature selection techniques?
+Feature selection reduces model complexity and overfitting by removing irrelevant
+or redundant features. Filter Methods evaluate features independently using
+statistics like correlation, Chi-Square, or ANOVA F-Test, without a model.
+Wrapper Methods search over feature subsets using model performance as the
+criterion (e.g., Forward Selection, Backward Elimination, Recursive Feature
+Elimination). Embedded Methods perform feature selection during training — Lasso
+shrinks coefficients to zero; tree-based models provide importance scores.
+
+---
+
+Title: What is dimensionality reduction and when should you use it?
+Dimensionality reduction reduces the number of features in a dataset while
+retaining the most important information. Benefits include lower computational
+cost, easier 2D/3D visualisation, and reduced overfitting by removing noisy
+features. PCA is the most common linear method, finding components that capture
+maximum variance. For non-linear structure, t-SNE and UMAP are preferred. Example:
+reducing 100 features to 10 principal components that capture 95% of variance.
+
+---
+
+Title: How do you encode categorical data for machine learning models?
+ML models require numerical inputs, so categorical features must be encoded. Label
+Encoding maps each category to a unique integer — suitable for ordinal data but
+can mislead models with nominal data by implying false order. One-Hot Encoding
+creates a binary column per category — suitable for nominal data but increases
+dimensionality with high-cardinality features. Target/Mean Encoding replaces
+categories with the mean of the target variable — useful for regression but risks
+data leakage. Binary Encoding reduces dimensionality compared to one-hot encoding.
+
+---
+
+Title: How do you handle imbalanced datasets?
+Imbalanced datasets occur when classes have very different sizes. Upsampling
+(oversampling) increases the minority class by duplicating samples or generating
+synthetic ones using SMOTE. Downsampling (undersampling) reduces the majority
+class by randomly removing samples. SMOTE (Synthetic Minority Over-sampling
+Technique) interpolates between existing minority samples and their nearest
+neighbours to create realistic synthetic points. It avoids naive duplication but
+can amplify noise if overused. Always combine these techniques with cross-validation
+for honest evaluation.
+
+---
+
+Title: How do you handle missing values in a dataset?
+Missing values can be addressed in several ways. Remove rows or columns with
+missing data if the loss is acceptable. Use mean, median, or mode imputation for
+numerical or categorical features. Apply forward or backward fill for time series
+data. Use prediction-based imputation with a model trained on other features. Or
+flag missingness as a new binary feature. KNN imputation fills missing values
+using the average of k nearest neighbours, respecting local data structure better
+than global averages. Always remove duplicate rows, which introduce bias.
+
+---
+
+Title: How do you detect and handle outliers in a dataset?
+Outliers are data points significantly different from others. They can skew
+statistics and mislead regression or distance-based models. Detection methods
+include the IQR method (points outside Q1 - 1.5×IQR or Q3 + 1.5×IQR), Z-score
+(|z| > 3), visualisation (box plots, histograms), and Isolation Forest. Handling
+options include removing outliers, capping them via Winsorization, applying log
+or square-root transformation to reduce skewness, or using robust models like
+Random Forests. Note: in fraud detection, outliers are often the actual signal.
+
+---
+
+Title: What is the bias-variance tradeoff in machine learning?
+Bias is error from wrong assumptions — high bias means the model is too simple and
+underfits. Variance is error from oversensitivity to training data — high variance
+means the model overfits. Total Error = Bias² + Variance + Irreducible Error.
+Decreasing bias typically increases variance and vice versa. The goal is to find
+the sweet spot using appropriate model complexity, regularisation, cross-validation,
+and more training data. Use learning curves to diagnose which problem you have.
+
+---
+
+Title: What is hyperparameter tuning and what methods are used?
+Hyperparameters are model settings defined before training (e.g., learning rate,
+number of trees, regularisation strength) that cannot be learned from data. Grid
+Search tries all combinations from a predefined set — exhaustive but expensive.
+Random Search samples hyperparameter combinations randomly and often finds good
+results faster. Bayesian Optimisation builds a probabilistic model of the objective
+function and selects hyperparameters to balance exploration and exploitation — most
+efficient for expensive models. Always tune on validation data, never on the test set.
+
+---
+
+Title: How does linear regression work and what are its assumptions?
+Linear regression predicts a continuous target by fitting a linear equation:
+y = mx + c, where m is the coefficient and c is the intercept. Key assumptions
+are: Linearity (input-output relationship is linear), Independence (data points
+are independent), Homoscedasticity (error terms have constant variance), Normality
+of Errors (residuals follow a normal distribution), and No Multicollinearity
+(features should not be highly correlated with each other).
+
+---
+
+Title: How does logistic regression work and when is it used?
+Logistic regression is a classification algorithm despite its name. It predicts
+the probability of a binary outcome using the sigmoid function: σ(z) = 1 / (1 +
+e^−z), which maps any real number to (0, 1). A threshold (commonly 0.5) converts
+probabilities to class labels. It is used for binary classification tasks such as
+spam detection and disease prediction. For multi-class problems, it can be extended
+using one-vs-rest or multinomial (softmax) logistic regression.
+
+---
+
+Title: What is multicollinearity and how do you detect and fix it?
+Multicollinearity occurs when two or more input features are highly correlated,
+making individual feature effects unreliable and regression coefficients unstable.
+Detection methods include the correlation matrix (check high pairwise correlation)
+and VIF score (VIF = 1: no correlation; 1–5: acceptable; >5 or >10: high
+multicollinearity). Solutions include removing or combining correlated features,
+applying PCA or other dimensionality reduction, or using Ridge regularisation.
+Multicollinearity does not always hurt prediction accuracy but significantly harms
+interpretability.
+
+---
+
+Title: What is entropy and information gain in decision trees?
+Entropy measures the impurity or disorder of a dataset. A pure node (all one
+class) has entropy = 0; a fully mixed node has maximum entropy. Formula: Entropy
+= −Σ pᵢ log₂(pᵢ), where pᵢ is the proportion of each class. Information Gain
+measures the reduction in entropy achieved by splitting on a feature: IG =
+Entropy(parent) − weighted average Entropy(children). Decision trees choose
+splits that maximise information gain. Gini impurity is an alternative to entropy.
+
+---
+
+Title: How does a decision tree work?
+A decision tree recursively splits data into subsets based on feature values that
+maximise information gain or minimise Gini impurity. Each internal node represents
+a feature-based decision; each leaf node represents a class label or regression
+value. Trees are highly interpretable but prone to overfitting on deep structures.
+Key hyperparameters include max_depth, min_samples_split, and min_samples_leaf.
+Pruning removes branches that do not improve validation performance, reducing
+overfitting and improving generalisation.
+
+---
+
+Title: How do Support Vector Machines (SVMs) work?
+SVMs find the maximum-margin hyperplane that best separates classes in
+high-dimensional space. Support vectors are the data points closest to the
+decision boundary — only these define the hyperplane. For non-linearly separable
+data, the kernel trick maps data into a higher-dimensional space where a linear
+boundary can be drawn. Common kernels: Linear (for text data), Polynomial (captures
+feature interactions), RBF (flexible default). SVMs work well for small-to-medium
+datasets but do not scale well to very large ones.
+
+---
+
+Title: How does the Naive Bayes classifier work?
+Naive Bayes is a probabilistic classifier based on Bayes' Theorem. The "naive"
+assumption is that all features are conditionally independent given the class
+label — rarely true in practice, but this simplification makes the algorithm fast
+and effective. Types include Gaussian (continuous features), Multinomial
+(count-based data such as text), and Bernoulli (binary features). Apply Laplace
+smoothing to avoid zero probabilities for unseen feature values. It works well for
+high-dimensional text classification and serves as a strong baseline.
+
+---
+
+Title: How does K-Nearest Neighbors (KNN) work?
+KNN is a non-parametric supervised algorithm for classification and regression.
+For a new data point, it finds the k closest training examples using Euclidean,
+Manhattan, or other distance metrics and predicts the majority class or average
+value. Distance weighting assigns more influence to closer neighbours, improving
+accuracy near fuzzy boundaries. KNN requires no training phase but is slow at
+prediction time and sensitive to irrelevant features and feature scale. Always
+normalise features before using KNN.
+
+---
+
+Title: How does K-Means clustering work?
+K-Means partitions data into K clusters by minimising within-cluster distance from
+each point to its centroid. Steps: choose K, randomly initialise K centroids,
+assign each point to the nearest centroid, recalculate centroids as the cluster
+mean, and repeat until centroids stabilise. Limitations include needing to
+pre-define K, assuming spherical equally-sized clusters, and sensitivity to
+outliers and initialisation. K-Means++ improves initialisation by spreading
+starting centroids apart, reducing poor convergence risk.
+
+---
+
+Title: How do you choose the optimal number of clusters K in K-Means?
+Selecting the right K is critical for clustering quality. The Elbow Method plots
+WCSS (within-cluster sum of squares) against K and looks for the bend where
+improvement diminishes. Silhouette Score measures how similar each point is to
+its own cluster versus other clusters — higher values mean better-defined clusters.
+Gap Statistic compares clustering against random data; a larger gap suggests better
+clustering. Stability checks rerun clustering with different seeds to confirm
+consistent assignments. Interviewers value candidates who mention multiple methods.
+
+---
+
+Title: What are the advanced variants of K-Means clustering?
+Several algorithms address K-Means limitations. K-Means++ improves centroid
+initialisation for faster and more reliable convergence. K-Medoids (PAM) uses
+actual data points as cluster centres, making it more robust to outliers.
+Mini-Batch K-Means uses small random batches instead of the full dataset — much
+faster for large data. Fuzzy C-Means performs soft clustering where each point has
+a probability of belonging to multiple clusters. DBSCAN is a density-based
+algorithm that detects clusters of arbitrary shape and labels noise points
+automatically.
+
+---
+
+Title: How does hierarchical clustering work?
+Hierarchical clustering builds a tree (dendrogram) of nested clusters without
+requiring a pre-specified K. Agglomerative (bottom-up) starts with each point as
+its own cluster and merges the closest pairs step by step. Divisive (top-down)
+starts with one cluster and splits recursively. Linkage methods determine how
+cluster distance is computed: Single (shortest), Complete (largest), Average
+(mean), Ward (minimises within-cluster variance — produces the most compact
+clusters). The dendrogram can be cut at any level to produce the desired number of
+clusters.
+
+---
+
+Title: How does DBSCAN clustering work?
+DBSCAN (Density-Based Spatial Clustering of Applications with Noise) groups
+densely packed points without requiring K to be pre-defined. It uses two
+parameters: eps (maximum neighbourhood radius) and minPts (minimum points required
+for a dense region). Core points have at least minPts neighbours within eps; border
+points are within eps of a core point; noise points belong to no cluster. DBSCAN
+detects clusters of arbitrary shape and identifies outliers automatically. It
+struggles with varying-density clusters and requires careful tuning of eps and
+minPts.
+
+---
+
+Title: What is a Gaussian Mixture Model (GMM) and how does it differ from K-Means?
+GMM is a probabilistic clustering algorithm that assumes data is generated from a
+mixture of Gaussian distributions. Unlike K-Means, GMM performs soft clustering —
+each point is assigned a probability of belonging to each cluster. It is more
+flexible than K-Means and can model elliptical clusters of different sizes and
+orientations. Training uses the EM algorithm: the E-step computes cluster
+membership probabilities; the M-step updates mean, covariance, and mixing
+coefficients to maximise likelihood. GMM requires specifying the number of clusters
+in advance.
+
+---
+
+Title: What is ensemble learning and what are bagging, boosting, and stacking?
+Ensemble learning combines multiple models to improve accuracy and stability.
+Bagging trains models in parallel on random data subsets with replacement and
+combines predictions by voting or averaging — reduces variance (e.g., Random
+Forest). Boosting trains models sequentially, each correcting the errors of the
+previous — reduces bias (e.g., AdaBoost, XGBoost, CatBoost). Stacking trains base
+models and uses a meta-model to combine their predictions. The tradeoff is better
+accuracy and stability at the cost of slower inference and reduced interpretability.
+
+---
+
+Title: How does Random Forest work?
+Random Forest builds multiple decision trees on bootstrap samples of data. At each
+node, only a random subset of features is considered for splitting, ensuring
+diversity between trees. For classification, predictions are by majority vote; for
+regression, by averaging. Key hyperparameters to control overfitting include
+max_depth, min_samples_split, min_samples_leaf, max_features, n_estimators, and
+max_samples. Random Forest is more robust to outliers than single decision trees
+because aggregation across many trees dilutes the influence of extreme values.
+
+---
+
+Title: What is the difference between AdaBoost, XGBoost, and CatBoost?
+AdaBoost sequentially trains weak learners (shallow trees), giving higher weight
+to misclassified samples so each new model focuses on hard cases. The final
+prediction is a weighted vote. XGBoost is optimised gradient boosting with L1/L2
+regularisation, parallel processing, and tree pruning — fast and accurate on
+structured tabular data. CatBoost is gradient boosting designed to handle
+categorical features natively without preprocessing, using ordered boosting to
+prevent overfitting. Use XGBoost for numerical data and CatBoost for datasets with
+many categorical features.
+
+---
+
+Title: What are the core concepts of Reinforcement Learning?
+Reinforcement Learning (RL) is a paradigm where an agent learns to take actions
+in an environment to maximise cumulative reward. Key components: Agent (the
+learner), Environment (the system), State (current situation), Action (choice
+made), Reward (feedback signal), Policy (strategy mapping states to actions). RL
+uses trial-and-error with reward signals instead of labelled data. It is formally
+modelled as a Markov Decision Process (MDP). Applications include game-playing AI,
+robotics, self-driving cars, and recommendation systems.
+
+---
+
+Title: What is a Markov Decision Process (MDP)?
+An MDP formalises the RL environment using States (S), Actions (A), Transition
+Probabilities (P), Rewards (R), and Policy (π). The Markov property states that
+the future depends only on the current state, not on history. An optimal policy
+(π*) is the strategy that maximises expected cumulative reward. The Bellman
+equation recursively defines the value of a state as the immediate reward plus the
+discounted value of the next state. MDPs are the mathematical foundation for most
+RL algorithms.
+
+---
+
+Title: How does Q-Learning work and what is Deep Q-Learning (DQN)?
+Q-Learning is a model-free, off-policy RL algorithm that learns Q(s,a) — the
+expected return for taking action a in state s. It updates using the Bellman
+equation and assumes the greedy (best) action will be taken next. Deep Q-Learning
+(DQN) extends Q-Learning using a neural network to approximate Q-values for large
+or continuous state spaces. DQN uses Experience Replay (stores past transitions,
+samples randomly to reduce correlation) and a Target Network (separate network for
+stable target value computation).
+
+---
+
+Title: What is the difference between SARSA and Q-Learning?
+Both SARSA and Q-Learning are model-free RL algorithms that learn Q(s,a).
+Q-Learning is off-policy: it updates Q-values assuming the greedy action will be
+taken next, regardless of what the agent actually does. SARSA is on-policy: it
+updates using the action actually taken, making it more conservative and safer in
+risky environments. Q-Learning converges faster to the optimal policy; SARSA is
+more cautious and accounts for exploratory actions in its updates. SARSA stands
+for State–Action–Reward–State–Action.
+
+---
+
+Title: What are Policy Gradient methods and what is PPO?
+Policy Gradient methods directly optimise the policy (probability distribution
+over actions) using gradient ascent on expected cumulative reward. REINFORCE is
+the simplest approach but suffers from high variance. Actor-Critic methods combine
+a policy (actor) with a value function estimator (critic) that provides
+step-by-step feedback, reducing variance. PPO (Proximal Policy Optimization) limits
+how much the policy changes per update using a clipped objective function, balancing
+learning stability with exploration. PPO is the basis of most modern RL
+implementations and is used in RLHF to align LLMs.
+
+---
+
+Title: What is RLHF — Reinforcement Learning from Human Feedback?
+RLHF is a training technique used to align LLMs with human preferences. It has
+three stages. First, supervised fine-tuning on high-quality demonstrations. Second,
+a reward model is trained on human preference data: human raters compare model
+responses and indicate which is better; the reward model learns to predict human
+preference scores. Third, the LLM is fine-tuned using PPO to maximise the reward
+model's score. RLHF is how models like ChatGPT and Claude are trained to be
+helpful, harmless, and honest. It is a key concept in modern LLM alignment.
+
+---
+
+Title: What is Principal Component Analysis (PCA)?
+PCA is a linear dimensionality reduction technique that finds new axes (principal
+components) that capture the maximum variance in data. Data is projected onto these
+components, reducing dimensions while retaining the most information. PCA is used
+for noise reduction, faster model training, and 2D/3D visualisation. Principal
+components are orthogonal (uncorrelated). PCA is linear — for non-linear structure,
+use t-SNE or UMAP. LDA (Linear Discriminant Analysis) is a supervised alternative
+that projects data to maximise class separation.
+
+---
+
+Title: What is data leakage and how do you prevent it?
+Data leakage occurs when information unavailable at prediction time is accidentally
+used during model training, producing unrealistically high evaluation scores.
+Common causes include using future data in features, deriving features from the
+target variable, or applying preprocessing (scaling, imputation) to the full
+dataset before splitting. Signs of leakage include suspiciously high validation
+accuracy and features that correlate too perfectly with the target. Prevention:
+always fit transformers on training data only, and apply them to test data
+separately.
+
+---
+
+Title: What is concept drift in production ML systems?
+Concept drift refers to changes in the statistical properties of input data or
+the target variable over time, causing a trained model to degrade in accuracy.
+Types include sudden drift (abrupt distribution change), gradual drift (slow
+change), and recurring drift (old patterns reappear). Example: a spam filter
+trained on last year's emails fails when spammers change tactics. Solutions
+include monitoring model performance in production, setting alerts for drops,
+retraining periodically with fresh data, and using adaptive or online learning
+algorithms that update as new data arrives.
+
+---
+
+Title: What is association rule mining and how do support, confidence, and lift work?
+Association Rule Mining discovers relationships between items in transactional
+datasets such as supermarket purchases. Rules take the form "if antecedent then
+consequent." Three key metrics: Support is the fraction of transactions containing
+the itemset; Confidence is the probability the consequent occurs given the
+antecedent; Lift measures how much more often antecedent and consequent co-occur
+than expected by chance. Two main algorithms: Apriori (iteratively builds frequent
+itemsets) and FP-Growth (builds a compressed FP-Tree and is faster for large
+datasets).
+
+---
+
+Title: What is the difference between content-based and collaborative filtering in recommendation systems?
+Content-Based Filtering recommends items similar to what a user has liked before,
+based on item attributes such as genre or category. It works for new users but
+struggles to recommend novel items outside known preferences. Collaborative
+Filtering recommends based on the behaviour of similar users (user-based CF) or
+items liked alongside similar items (item-based CF). It works well with rich
+interaction data but suffers from the cold-start problem for new users or items.
+Hybrid approaches combine both methods to reduce their individual weaknesses.
+
+---
+
+Title: What is the difference between classification and regression?
+Use classification when the target variable is discrete or categorical: for example,
+predicting spam/not spam, disease/no disease, or churn/no churn. Key metrics are
+accuracy, precision, recall, F1-score, and ROC AUC. Use regression when the target
+variable is continuous: for example, predicting house prices, temperature, or stock
+returns. Key metrics are MAE, MSE, RMSE, and R-squared. Logistic regression is a
+classification algorithm despite its name. Regression outputs can also be
+thresholded to produce class labels when needed.
+
+---
+
+Title: What is feature scaling and when is it required?
+Feature scaling ensures all features contribute equally to model training. Without
+scaling, features with large magnitudes (e.g., salary in dollars vs. height in
+metres) dominate distance-based and gradient-based algorithms. StandardScaler
+transforms features to zero mean and unit variance. MinMaxScaler scales features
+to the range [0, 1]. Scaling is critical for KNN, K-Means, neural networks, and
+SVMs. Tree-based models such as Decision Trees and Random Forests are
+scale-invariant and generally do not require feature normalisation.
+
+---
+
+Title: How should you split data into training, validation, and test sets?
+Splitting data into three sets is standard practice. The training set fits the
+model's parameters. The validation set tunes hyperparameters and guides model
+selection during development. The test set is used only once for final performance
+evaluation — never during training or tuning. The 80:20 rule is a guideline, not
+a requirement. For small datasets, use cross-validation instead. For time-series
+data, always use chronological splits rather than random shuffling to prevent
+future data leaking into the past.
+
+---
+
+Title: What is natural language processing (NLP) and what are its core tasks?
+NLP is the subfield of AI focused on enabling computers to understand, process,
+and generate human language. Core NLP tasks include: text classification (sentiment
+analysis, spam detection, topic categorisation), named entity recognition (NER —
+identifying people, places, organisations in text), machine translation, text
+summarisation, question answering, information extraction, and text generation.
+Modern NLP is dominated by transformer-based models (BERT for understanding tasks,
+GPT for generation tasks). Tokenisation, embeddings, and attention mechanisms are
+the foundational building blocks.
+
+---
+
+Title: What is the difference between BERT and GPT?
+BERT (Bidirectional Encoder Representations from Transformers) is an encoder-only
+transformer trained with masked language modelling — it reads the full input
+bidirectionally and produces rich contextual representations. BERT is best for
+understanding tasks: classification, NER, question answering, and semantic search.
+GPT (Generative Pre-trained Transformer) is a decoder-only transformer trained
+to predict the next token in a sequence. It is autoregressive and best for
+generation tasks: text completion, summarisation, dialogue, and code generation.
+Modern LLMs like GPT-4 and Claude use decoder-only architectures scaled to
+billions of parameters.
+
+---
+
+Title: What is semantic search and how does it differ from keyword search?
+Keyword search (BM25, TF-IDF) matches exact words or their stems between a query
+and documents. It fails when the user's words differ from the document's words —
+for example, querying "car" misses documents that only say "automobile." Semantic
+search uses dense vector embeddings to represent the meaning of text. The query
+and documents are embedded into the same vector space, and the closest vectors
+(by cosine similarity) are returned — regardless of exact word overlap. Semantic
+search captures meaning, synonyms, and paraphrases. RAG systems use semantic
+search for retrieval.
+
+---
+
+Title: What is a vector database and when should you use one?
+A vector database stores and indexes high-dimensional embedding vectors to enable
+fast approximate nearest neighbour (ANN) search at scale. Standard relational
+databases cannot efficiently perform similarity search over millions of vectors.
+Vector databases solve this with specialised index structures (HNSW, IVF). Popular
+options include Pinecone (managed cloud service), Weaviate, Qdrant, Chroma, and
+pgvector (PostgreSQL extension). Use a vector database when your application needs
+semantic search or RAG retrieval over more than ~100K documents. For smaller
+datasets, FAISS in memory is often sufficient.
+
+---
+
+Title: How do you evaluate a RAG system?
+RAG evaluation has two components: retrieval quality and generation quality.
+Retrieval metrics include Precision@k (fraction of top-k retrieved chunks that
+are relevant), Recall@k (fraction of relevant chunks retrieved), and MRR (Mean
+Reciprocal Rank). Generation metrics include Faithfulness (does the answer only
+use information from retrieved context?), Answer Relevance (does the answer
+address the question?), and Context Precision (how much of the retrieved context
+was actually needed?). Frameworks like RAGAS provide automated evaluation using
+an LLM-as-judge approach. Human evaluation remains the gold standard for
+measuring real-world answer quality.
+
+---
+
+Title: What is LLM-as-a-judge evaluation?
+LLM-as-a-judge is a technique where a capable LLM (e.g., GPT-4) is used to
+automatically evaluate the outputs of another model or pipeline. The judge model
+scores responses on criteria like relevance, correctness, fluency, and groundedness.
+This scales evaluation beyond what human annotation can cover. The risk is that
+the judge model has its own biases and blind spots — it may prefer verbose or
+confident-sounding answers. Best practices include: using a rubric with explicit
+scoring criteria, running pairwise comparisons instead of absolute scores,
+calibrating the judge against human labels, and using multiple judge models.
+
+---
+
+Title: What is a system prompt vs a user message in LLM applications?
+In LLM APIs, messages are structured with roles. The system prompt is sent with
+role "system" and sets the model's overall behaviour, persona, constraints, and
+output format for the entire conversation. It is invisible to end users. The user
+message is what the user actually sends. The assistant message is the model's
+response. In production systems, the system prompt encodes business logic: output
+format, language constraints, tool instructions, and safety rules. Keeping system
+prompts clear and explicit is essential for reliable model behaviour — vague
+instructions lead to inconsistent outputs.
