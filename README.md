@@ -8,17 +8,12 @@ Built to make LLM outputs traceable, grounded, and explainable.
 
 ## Screenshots
 
-> Place your screenshots in a `docs/screenshots/` folder in the repo root.
-> Once the images are committed, replace the placeholder lines below with the actual markdown image syntax shown under each one.
-
----
-
 ### 1. Main query interface — HIGH confidence answer
 
 **Filename:** `docs/screenshots/main_query.png`
 
 ```markdown
-![High confidence answer](docs/screenshots/main_query.png)
+![High confidence answer](./docs/screenshots/main_query.png)
 ```
 
 ---
@@ -28,7 +23,7 @@ Built to make LLM outputs traceable, grounded, and explainable.
 **Filename:** `docs/screenshots/evaluation_metrics.png`
 
 ```markdown
-![Evaluation metrics](docs/screenshots/evaluation_metrics.png)
+![Evaluation metrics](./docs/screenshots/evaluation_metrics.png)
 ```
 
 ---
@@ -38,7 +33,7 @@ Built to make LLM outputs traceable, grounded, and explainable.
 **Filename:** `docs/screenshots/query variants.png`
 
 ```markdown
-![Query variants](docs/screenshots/query variants.png)
+![Query variants](./docs/screenshots/query variants.png)
 ```
 
 ---
@@ -48,7 +43,7 @@ Built to make LLM outputs traceable, grounded, and explainable.
 **Filename:** `docs/screenshots/retrieval_details.png`
 
 ```markdown
-![Retrieval details](docs/screenshots/retrieval_details.png)
+![Retrieval details](./docs/screenshots/retrieval_details.png)
 ```
 
 ---
@@ -58,7 +53,7 @@ Built to make LLM outputs traceable, grounded, and explainable.
 **Filename:** `docs/screenshots/no_context_response.png`
 
 ```markdown
-![No context response](docs/screenshots/no_context_response.png)
+![No context response](./docs/screenshots/no_context_response.png)
 ```
 
 ---
