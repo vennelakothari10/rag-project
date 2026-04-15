@@ -1,56 +1,68 @@
 # RAG Knowledge Assistant
 
-A fully local Retrieval-Augmented Generation (RAG) system with multi-stage retrieval, cross-encoder reranking, query expansion, and an interactive Streamlit interface.
+An end-to-end Retrieval-Augmented Generation system that answers questions using only grounded context — no hallucinations, no black-box outputs.
 
-Built to make LLM outputs traceable, grounded, and explainable.
+Built with a focus on explainability, observability, and real-world RAG evaluation.
+
+- Multi-query retrieval + reranking pipeline
+- Fully local (Ollama + FAISS)
+- Traceable outputs with evaluation metrics
+- Interactive Streamlit dashboard
 
 ---
 
 ## Screenshots
 
+Designed to make LLM outputs debuggable, not just usable.
+
 ### 1. Main query interface — HIGH confidence answer
 
-```markdown
 ![High confidence answer](./docs/screenshots/main_query.png)
-```
 
 ---
 
 ### 2. Evaluation metrics panel
 
-```markdown
 ![Evaluation metrics](./docs/screenshots/evaluation_metrics.png)
-```
 
 ---
 
 ### 3. Query variants — rewriting in action
 
-```markdown
-![Query variants](./docs/screenshots/query variants.png)
-```
+![Query variants](./docs/screenshots/query_variants.png)
 
 ---
 
 ### 4. Retrieval details — chunks kept and scored
 
-```markdown
 ![Retrieval details](./docs/screenshots/retrieval_details.png)
-```
 
 ---
 
 ### 5. NO_CONTEXT response — refusal without hallucination
 
-```markdown
 ![No context response](./docs/screenshots/no_context_response.png)
-```
+
+---
+
+## What makes this different
+
+Most RAG demos stop at retrieval + generation.
+
+This system goes further:
+
+- Shows exactly which chunks influenced the answer
+- Filters irrelevant context using cross-encoder reranking
+- Refuses to answer when context is missing
+- Logs full pipeline traces for debugging and analysis
+
+This is closer to how production RAG systems are built.
 
 ---
 
 ## What this project does
 
-This system answers questions using only your local document corpus.
+Answers questions strictly from your data — if the answer isn’t in the corpus, it refuses instead of hallucinating.
 
 Instead of relying on a single LLM call, it uses a structured pipeline:
 
@@ -118,7 +130,6 @@ Trace Logger
 
 ## Features
 
-
 - Multi-query expansion for better retrieval coverage
 - FAISS-based semantic search
 - Cross-encoder reranking for precision
@@ -131,15 +142,15 @@ Trace Logger
 ---
 
 ## Tech Stack
- 
-| Component | Library / Tool |
-|---|---|
-| Vector search | FAISS (`faiss-cpu`) |
-| Bi-encoder embeddings | `sentence-transformers` — `all-MiniLM-L6-v2` |
+
+| Component               | Library / Tool                                                   |
+| ----------------------- | ---------------------------------------------------------------- |
+| Vector search           | FAISS (`faiss-cpu`)                                              |
+| Bi-encoder embeddings   | `sentence-transformers` — `all-MiniLM-L6-v2`                     |
 | Cross-encoder reranking | `sentence-transformers` — `cross-encoder/ms-marco-MiniLM-L-6-v2` |
-| LLM inference | Ollama — `llama3.2` |
-| UI | Streamlit |
-| Data handling | NumPy, pandas |
+| LLM inference           | Ollama — `llama3.2`                                              |
+| UI                      | Streamlit                                                        |
+| Data handling           | NumPy, pandas                                                    |
 
 ---
 
@@ -270,13 +281,13 @@ All scores are in [0.0, 1.0].
 This system was built with three core goals:
 
 1. Transparency over abstraction
-Every step in the pipeline is visible and inspectable.
+   Every step in the pipeline is visible and inspectable.
 
 2. Retrieval first, generation second
-The LLM is constrained by retrieved context, not free generation.
+   The LLM is constrained by retrieved context, not free generation.
 
 3. Reproducibility over randomness
-Evaluation and scoring are deterministic, not model-dependent.
+   Evaluation and scoring are deterministic, not model-dependent.
 
 ---
 
