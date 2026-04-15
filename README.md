@@ -10,8 +10,6 @@ Built to make LLM outputs traceable, grounded, and explainable.
 
 ### 1. Main query interface — HIGH confidence answer
 
-**Filename:** `docs/screenshots/main_query.png`
-
 ```markdown
 ![High confidence answer](./docs/screenshots/main_query.png)
 ```
@@ -19,8 +17,6 @@ Built to make LLM outputs traceable, grounded, and explainable.
 ---
 
 ### 2. Evaluation metrics panel
-
-**Filename:** `docs/screenshots/evaluation_metrics.png`
 
 ```markdown
 ![Evaluation metrics](./docs/screenshots/evaluation_metrics.png)
@@ -30,8 +26,6 @@ Built to make LLM outputs traceable, grounded, and explainable.
 
 ### 3. Query variants — rewriting in action
 
-**Filename:** `docs/screenshots/query variants.png`
-
 ```markdown
 ![Query variants](./docs/screenshots/query variants.png)
 ```
@@ -40,8 +34,6 @@ Built to make LLM outputs traceable, grounded, and explainable.
 
 ### 4. Retrieval details — chunks kept and scored
 
-**Filename:** `docs/screenshots/retrieval_details.png`
-
 ```markdown
 ![Retrieval details](./docs/screenshots/retrieval_details.png)
 ```
@@ -49,8 +41,6 @@ Built to make LLM outputs traceable, grounded, and explainable.
 ---
 
 ### 5. NO_CONTEXT response — refusal without hallucination
-
-**Filename:** `docs/screenshots/no_context_response.png`
 
 ```markdown
 ![No context response](./docs/screenshots/no_context_response.png)
